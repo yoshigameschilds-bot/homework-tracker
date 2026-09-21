@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework Tracker</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1c1f27; --muted: #6a7080; --bg: #f6f7f9; --card: #fff; --line: #e3e5ea; --accent: #5b5fc7; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8eaf0; --muted: #9aa0ae; --bg: #191b22; --card: #22252e; --line: #343845; --accent: #8b8ff0; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  h2 { font-size: 17px; margin: 32px 0 8px; }
+  ul { padding-left: 20px; } li { margin: 4px 0; }
+  .note { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 24px; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Homework Tracker</h1>
+  <p class="lead">宿題を管理して、Google カレンダーに同期して、macOS の通知で締め切りを知らせるアプリ。</p>
+
+  <h2>何をするアプリか</h2>
+  <ul>
+    <li>課題を科目・締め切り・種類（Summative / Formative など）つきで一覧管理する</li>
+    <li>締め切りのある課題を、自分の Google カレンダーに作った「Homework」カレンダーへ自動で登録・更新する</li>
+    <li>締め切りの数日前・当日・期限切れを macOS の通知で知らせる</li>
+    <li>学校の Toddle から課題のカレンダーフィードを取り込んで、自動で一覧に反映する（任意）</li>
+    <li>「毎週金曜の漢字テスト」のような繰り返しの宿題や予定を自動で生やす</li>
+  </ul>
+
+  <h2>配布について</h2>
+  <p>このアプリは <strong>作者の知人にのみ配布</strong>している macOS 用のデスクトップアプリです。
+  一般公開・販売はしていません。アプリの入手やインストールについては配布した本人にお尋ねください。</p>
+
+  <div class="note">
+    データはすべて利用者の Mac の中だけに保存され、作者を含む第三者のサーバーには送られません。
+    詳しくは <a href="privacy.html">プライバシーポリシー</a> をご覧ください。
+  </div>
+
+  <footer>
+    <p>連絡先：<a href="mailto:yoshitaka.nakashima.study@gmail.com">yoshitaka.nakashima.study@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>

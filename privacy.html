@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー — Homework Tracker</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1c1f27; --muted: #6a7080; --bg: #f6f7f9; --card: #fff; --line: #e3e5ea; --accent: #5b5fc7; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8eaf0; --muted: #9aa0ae; --bg: #191b22; --card: #22252e; --line: #343845; --accent: #8b8ff0; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin: 0 0 32px; font-size: 14px; }
+  h2 { font-size: 18px; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  ul { padding-left: 20px; } li { margin: 5px 0; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>プライバシーポリシー</h1>
+  <p class="meta">Homework Tracker（macOS アプリ）／ 最終更新：2026-09-21</p>
+
+  <p>Homework Tracker（以下「本アプリ」）は、作者が知人向けに配布している宿題管理アプリです。
+  本アプリは<strong>利用者のデータを収集・送信するサーバーを一切持ちません</strong>。
+  このページは、本アプリが利用者の Mac の中で扱うデータと、外部サービス（Google、Toddle）との通信について、
+  実際のプログラムの動作に基づいて説明するものです。</p>
+
+  <h2>1. 本アプリが扱うデータと保存場所</h2>
+  <p>本アプリのデータはすべて、利用者の Mac の次のフォルダにだけ保存されます。作者を含む第三者がアクセスできる場所には保存されません。</p>
+  <p><code>~/Library/Application Support/Homework Tracker/</code></p>
+  <table>
+    <tr><th>ファイル</th><th>内容</th></tr>
+    <tr><td><code>homework.json</code></td><td>課題（タイトル・科目・締め切り・メモ・状態など）、予定、繰り返しのルール、完了の記録、アプリの設定</td></tr>
+    <tr><td><code>google-tokens.dat</code></td><td>Google カレンダー連携のアクセストークン・リフレッシュトークン。macOS のキーチェーン由来の鍵で<strong>暗号化</strong>して保存（Electron の safeStorage）。連携していなければ存在しません</td></tr>
+    <tr><td><code>toddle-feed.dat</code></td><td>Toddle のカレンダーフィード URL。URL にアクセストークンが含まれるため、同じく<strong>暗号化</strong>して保存。Toddle を使っていなければ存在しません</td></tr>
+    <tr><td><code>attachments/</code></td><td>課題に添付したファイルのコピー</td></tr>
+  </table>
+  <p>本アプリはアクセス解析・クラッシュレポート・利用状況の送信などの仕組みを<strong>持っていません</strong>。</p>
+
+  <h2>2. Google カレンダー連携（任意）</h2>
+  <p>利用者が設定画面で「Google に接続」を選んだ場合にのみ、Google のアカウントで認証し、次の権限（スコープ）を要求します。</p>
+  <table>
+    <tr><th>スコープ</th><th>目的</th></tr>
+    <tr><td><code>https://www.googleapis.com/auth/calendar</code></td>
+        <td>利用者の Google カレンダーに「Homework」という名前のカレンダーを作成し、締め切りのある課題と予定をそこに登録・更新・削除するため。また、そのカレンダーに利用者が直接作った予定を本アプリに取り込むため</td></tr>
+  </table>
+  <p>本アプリが Google カレンダーに対して行うことは次のとおりです。</p>
+  <ul>
+    <li><strong>カレンダーの一覧（名前・説明・メインかどうか）を読む。</strong> 利用者が書き込める全カレンダーの一覧を取得し、本アプリが以前に作った「Homework」カレンダーを見つけるために使います（本アプリは作成したカレンダーの説明欄に目印を書いておき、それを探します）。設定画面の同期先の選択肢にも使います。一覧を読むだけで、他のカレンダーの予定の中身は読みません</li>
+    <li>名前が「Homework」のカレンダーがあり目印が消えている場合は、そのカレンダーに<strong>本アプリが作った予定が 1 件でもあるか</strong>だけを問い合わせます（本アプリの目印を持つ予定に絞った検索で、予定の内容は取得しません）。利用者が自分で作った同名のカレンダーに誤って書き込まないための確認です</li>
+    <li>「Homework」カレンダーに、課題のタイトル・科目・締め切り・メモ・リンク・状態を予定として書き込む（作成・更新・削除）</li>
+    <li>「Homework」カレンダーの予定を読み、本アプリに取り込む</li>
+    <li>連携アカウントのメールアドレスを、設定画面に「接続済み」として表示するために取得する（カレンダー一覧のメインカレンダーの ID がメールアドレスになっているので、そこから得ます）</li>
+  </ul>
+  <p><strong>予定の中身を読み書きするのは「Homework」カレンダーだけ</strong>です。メインのカレンダーなど他のカレンダーについては、上記のとおり一覧（名前・説明）を読むにとどまり、予定を読み取ることはありません。
+  本アプリが<strong>行わない</strong>こと：予定を第三者に送ること、連絡先・メール・Drive など他の Google サービスへのアクセス。</p>
+  <p>Google との通信先は、Google の認証・トークン用エンドポイント（<code>accounts.google.com</code>、<code>oauth2.googleapis.com</code>）と Google Calendar API（<code>www.googleapis.com</code>）のみです。
+  トークンは利用者の Mac の中に暗号化して保存され、他のどこにも送られません。</p>
+  <p>本アプリによる Google ユーザーデータの利用は、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータに関するポリシー</a>（限定使用の要件を含む）に従います。</p>
+
+  <h2>3. Toddle のカレンダーフィード（任意）</h2>
+  <p>利用者が設定画面で Toddle のカレンダーフィード URL（iCal）を登録した場合にのみ、本アプリはその URL に 15 分ごとにアクセスして課題を取り込みます。</p>
+  <ul>
+    <li>通信先は、利用者が登録した URL のサーバー（Toddle）のみです。読み取り（GET）だけで、何も書き込みません</li>
+    <li>URL にはアクセストークンが含まれるため、暗号化して保存し、画面やログには伏せた形（<code>accessToken=***</code>）でしか出しません</li>
+    <li>取り込んだ課題（タイトル・科目・締め切り・説明・作成者名）は上記の <code>homework.json</code> に保存されます</li>
+  </ul>
+
+  <h2>4. 第三者への提供</h2>
+  <p>本アプリは、利用者のデータを作者や第三者に送信・提供・販売することは<strong>一切ありません</strong>。
+  外部との通信は、利用者自身が有効にした Google カレンダー連携と Toddle フィードの取得だけです。</p>
+
+  <h2>5. 通知</h2>
+  <p>締め切りの通知は macOS の通知機能を使って利用者の Mac の中で生成されます。通知の内容（課題名や締め切り）は外部に送られません。</p>
+
+  <h2>6. 連携の解除とデータの削除</h2>
+  <ul>
+    <li><strong>Google 連携の解除</strong>：設定 →「Google カレンダー」→「接続を解除」。本アプリは Google にトークンの取り消しを要求したうえで、Mac 内の <code>google-tokens.dat</code> を削除し、課題とカレンダー予定の紐付けを解除します。Google カレンダー側の「Homework」カレンダーと予定は残るので、不要なら Google カレンダーから削除してください。
+      <a href="https://myaccount.google.com/permissions">Google アカウントの「サードパーティ製のアプリとサービス」</a>からもアクセス権を取り消せます</li>
+    <li><strong>Toddle フィードの解除</strong>：設定 →「Toddle」→「フィードを解除」。<code>toddle-feed.dat</code> が削除されます。取り込み済みの課題は残ります</li>
+    <li><strong>すべてのデータの削除</strong>：本アプリを終了し、<code>~/Library/Application Support/Homework Tracker/</code> フォルダを削除してください。本アプリのデータはこのフォルダの中にしかありません。アプリ本体（<code>/Applications/Homework Tracker.app</code>）を削除しても、このフォルダは自動では消えません</li>
+  </ul>
+
+  <h2>7. 対象年齢</h2>
+  <p>本アプリは作者の知人（学生を含む）向けに配布しています。上記のとおり本アプリは利用者のデータをどこにも送信しないため、作者が利用者の個人情報を取得することはありません。</p>
+
+  <h2>8. 変更</h2>
+  <p>本アプリの動作が変わり、このページの内容と合わなくなった場合は、このページを更新します。</p>
+
+  <h2>9. 連絡先</h2>
+  <p>本アプリとこのポリシーに関する質問は、作者（<a href="mailto:yoshitaka.nakashima.study@gmail.com">yoshitaka.nakashima.study@gmail.com</a>）までお願いします。</p>
+</main>
+</body>
+</html>
