@@ -23,7 +23,7 @@
 <body>
 <main>
   <h1>プライバシーポリシー</h1>
-  <p class="meta">Homework Tracker（macOS アプリ）／ 最終更新：2026-09-21</p>
+  <p class="meta">Homework Tracker（macOS アプリ）／ 最終更新：2026-11-28</p>
 
   <p>Homework Tracker（以下「本アプリ」）は、作者が知人向けに配布している宿題管理アプリです。
   本アプリは<strong>利用者のデータを収集・送信するサーバーを一切持ちません</strong>。
@@ -39,6 +39,8 @@
     <tr><td><code>google-tokens.dat</code></td><td>Google カレンダー連携のアクセストークン・リフレッシュトークン。macOS のキーチェーン由来の鍵で<strong>暗号化</strong>して保存（Electron の safeStorage）。連携していなければ存在しません</td></tr>
     <tr><td><code>toddle-feed.dat</code></td><td>Toddle のカレンダーフィード URL。URL にアクセストークンが含まれるため、同じく<strong>暗号化</strong>して保存。Toddle を使っていなければ存在しません</td></tr>
     <tr><td><code>attachments/</code></td><td>課題に添付したファイルのコピー</td></tr>
+    <tr><td><code>attachments-deleted/</code></td><td>削除した課題の添付ファイル。「元に戻す」のために 30 秒だけ預け、そのあと Mac のゴミ箱へ移します（猶予中にアプリを終了した場合は次の起動時）</td></tr>
+    <tr><td><code>logs/</code></td><td>動作の記録（起動・バージョン・エラーの内容など）。不具合を調べるためのもので、Mac の外には送りません。512KB を超えると 1 世代だけ残して入れ替えます</td></tr>
   </table>
   <p>本アプリはアクセス解析・クラッシュレポート・利用状況の送信などの仕組みを<strong>持っていません</strong>。</p>
 
